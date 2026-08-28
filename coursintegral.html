@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cours Complet — Calcul Intégral — Terminale Spé Maths</title>
+
+    <!-- MathJax pour les formules mathématiques -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+
+    <style>
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --card: #1c2333;
+            --border: #30363d;
+            --text: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --gold: #d29922;
+            --green: #3fb950;
+            --red: #f85149;
+            --purple: #bc8cff;
+            --pink: #ff7b72;
+            --cyan: #39c5cf;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* En-tête */
+        .course-header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #0d1117, #161b22);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .course-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #58a6ff, #d29922);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .course-header .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        /* Sections */
+        .section {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            color: var(--gold);
+        }
+
+        /* Formules mathématiques */
+        .formula {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            text-align: center;
+            font-size: 1.15rem;
+            border-left: 4px solid var(--accent);
+            overflow-x: auto;
+        }
+
+        .formula.gold { border-left-color: var(--gold); }
+        .formula.green { border-left-color: var(--green); }
+        .formula.red { border-left-color: var(--red); }
+        .formula.purple { border-left-color: var(--purple); }
+        .formula.cyan { border-left-color: var(--cyan); }
+
+        .formula .label {
+            display: block;
+            font-size: 0.75rem;
+            font-family: -apple-system, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Définitions et théorèmes */
+        .definition, .theorem, .property, .example, .warning, .method {
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 15px 0;
+            position: relative;
+        }
+
+        .definition {
+            background: rgba(88, 166, 255, 0.08);
+            border-left: 4px solid var(--accent);
+        }
+
+        .theorem {
+            background: rgba(210, 153, 34, 0.08);
+            border-left: 4px solid var(--gold);
+        }
+
+        .property {
+            background: rgba(63, 185, 80, 0.08);
+            border-left: 4px solid var(--green);
+        }
+
+        .example {
+            background: rgba(188, 140, 255, 0.08);
+            border-left: 4px solid var(--purple);
+        }
+
+        .warning {
+            background: rgba(248, 81, 73, 0.08);
+            border-left: 4px solid var(--red);
+        }
+
+        .method {
+            background: rgba(57, 197, 207, 0.08);
+            border-left: 4px solid var(--cyan);
+        }
+
+        .definition .tag, .theorem .tag, .property .tag, .example .tag, .warning .tag, .method .tag {
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .definition .tag { color: var(--accent); }
+        .theorem .tag { color: var(--gold); }
+        .property .tag { color: var(--green); }
+        .example .tag { color: var(--purple); }
+        .warning .tag { color: var(--red); }
+        .method .tag { color: var(--cyan); }
+
+        /* Graphiques */
+        .graph-box {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .graph-box svg {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        .graph-caption {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Tableaux */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--card);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Listes */
+        ul, ol {
+            padding-left: 25px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Sommaire */
+        .toc {
+            background: var(--surface);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            padding: 25px 30px;
+            margin-bottom: 25px;
+        }
+
+        .toc h3 {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .toc ol {
+            padding-left: 20px;
+        }
+
+        .toc a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: var(--gold);
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .course-header h1 { font-size: 1.8rem; }
+            .section { padding: 20px; }
+            .formula { font-size: 1rem; }
+            table { font-size: 0.85rem; }
+            th, td { padding: 8px 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ==================== EN-TÊTE ==================== -->
+    <div class="course-header">
+        <h1>Calcul Intégral</h1>
+        <p class="subtitle">Cours complet — Terminale Spécialité Mathématiques</p>
+    </div>
+
+    <!-- ==================== SOMMAIRE ==================== -->
+    <div class="toc">
+        <h3>📋 Sommaire</h3>
+        <ol>
+            <li><a href="#s1">Intégrale d'une fonction continue</a></li>
+            <li><a href="#s2">Propriétés de l'intégrale</a></li>
+            <li><a href="#s3">Primitives</a></li>
+            <li><a href="#s4">Calcul d'intégrales</a></li>
+            <li><a href="#s5">Intégration par parties</a></li>
+            <li><a href="#s6">Valeur moyenne</a></li>
+            <li><a href="#s7">Applications géométriques</a></li>
+            <li><a href="#s8">Méthodes et pièges classiques</a></li>
+        </ol>
+    </div>
+
+    <!-- ==================== SECTION 1 : INTÉGRALE D'UNE FONCTION CONTINUE ==================== -->
+    <div class="section" id="s1">
+        <h2>1. Intégrale d'une fonction continue</h2>
+
+        <h3>1.1 Définition</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>Soit $f$ une fonction <strong>continue</strong> sur un intervalle $[a\, ; b]$ et $F$ une primitive de $f$ sur $[a\, ; b]$. L'<strong>intégrale</strong> de $f$ de $a$ à $b$ est le nombre réel :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Définition</span>
+            $$\int_a^b f(x)\,dx = F(b) - F(a)$$
+        </div>
+        <p>On note aussi : $\displaystyle\int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a)$</p>
+
+        <h3>1.2 Interprétation géométrique</h3>
+        <div class="property">
+            <span class="tag">📗 Interprétation</span>
+            <p>Si $f$ est <strong>positive</strong> sur $[a\, ; b]$, alors l'intégrale $\displaystyle\int_a^b f(x)\,dx$ représente l'<strong>aire</strong> (en unités d'aire) du domaine délimité par :</p>
+            <ul>
+                <li>La courbe représentative de $f$</li>
+                <li>L'axe des abscisses</li>
+                <li>Les droites verticales $x = a$ et $x = b$</li>
+            </ul>
+        </div>
+
+        <div class="graph-box">
+            <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
+                <!-- Axes -->
+                <line x1="50" y1="240" x2="400" y2="240" stroke="#666" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="240" stroke="#666" stroke-width="1.5"/>
+                <polygon points="400,240 392,236 392,244" fill="#666"/>
+                <polygon points="50,20 46,28 54,28" fill="#666"/>
+                <text x="395" y="232" font-size="11" fill="#666" font-style="italic">x</text>
+                <text x="54" y="16" font-size="11" fill="#666" font-style="italic">y</text>
+                <text x="55" y="252" font-size="10" fill="#666">O</text>
+                <!-- Droites x = a et x = b -->
+                <line x1="100" y1="240" x2="100" y2="80" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <line x1="320" y1="240" x2="320" y2="130" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <text x="85" y="258" font-size="12" fill="#d29922" font-weight="bold">a</text>
+                <text x="315" y="258" font-size="12" fill="#d29922" font-weight="bold">b</text>
+                <!-- Courbe -->
+                <path d="M80,80 Q150,50 200,65 Q260,85 340,130" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+                <text x="290" y="40" font-size="12" fill="#58a6ff" font-style="italic">y = f(x)</text>
+                <!-- Zone hachurée -->
+                <path d="M100,240 L100,80 Q150,50 200,65 Q260,85 320,130 L320,240 Z" fill="#58a6ff" opacity="0.25"/>
+                <text x="180" y="190" font-size="13" fill="#3fb950" font-weight="bold">Aire = ∫ₐᵇ f(x)dx</text>
+            </svg>
+            <div class="graph-caption">L'intégrale représente l'aire sous la courbe lorsque $f \geq 0$</div>
+        </div>
+
+        <h3>1.3 Cas d'une fonction négative</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Attention</span>
+            <p>Si $f$ est <strong>négative</strong> sur $[a\, ; b]$, alors l'intégrale $\displaystyle\int_a^b f(x)\,dx$ est <strong>négative</strong>. L'aire du domaine est alors $-\displaystyle\int_a^b f(x)\,dx$.</p>
+        </div>
+
+        <h3>1.4 Cas général</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Dans le cas général où $f$ change de signe sur $[a\, ; b]$, l'intégrale représente la <strong>somme algébrique</strong> des aires (les aires au-dessus de l'axe sont comptées positivement, celles en dessous négativement).</p>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 2 : PROPRIÉTÉS DE L'INTÉGRALE ==================== -->
+    <div class="section" id="s2">
+        <h2>2. Propriétés de l'intégrale</h2>
+
+        <h3>2.1 Linéarité</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème — Linéarité</span>
+            <p>Pour toutes fonctions $f$ et $g$ continues sur $[a\, ; b]$ et tous réels $\alpha$ et $\beta$ :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Linéarité</span>
+            $$\int_a^b \big(\alpha f(x) + \beta g(x)\big)\,dx = \alpha \int_a^b f(x)\,dx + \beta \int_a^b g(x)\,dx$$
+        </div>
+
+        <h3>2.2 Relation de Chasles</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème — Chasles</span>
+            <p>Pour tout $c \in [a\, ; b]$ :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Relation de Chasles</span>
+            $$\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx$$
+        </div>
+
+        <h3>2.3 Positivité</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème — Positivité</span>
+            <p>Si $f(x) \geq 0$ pour tout $x \in [a\, ; b]$ (avec $a < b$), alors :</p>
+        </div>
+        <div class="formula green">
+            <span class="label">Positivité</span>
+            $$\int_a^b f(x)\,dx \geq 0$$
+        </div>
+
+        <h3>2.4 Comparaison d'intégrales</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème — Comparaison</span>
+            <p>Si $f(x) \leq g(x)$ pour tout $x \in [a\, ; b]$ (avec $a < b$), alors :</p>
+        </div>
+        <div class="formula green">
+            <span class="label">Comparaison</span>
+            $$\int_a^b f(x)\,dx \leq \int_a^b g(x)\,dx$$
+        </div>
+
+        <h3>2.5 Intégrale et ordre</h3>
+        <div class="property">
+            <span class="tag">📗 Propriété</span>
+            <p>En inversant les bornes, l'intégrale change de signe :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Inversion des bornes</span>
+            $$\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$$
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 3 : PRIMITIVES ==================== -->
+    <div class="section" id="s3">
+        <h2>3. Primitives</h2>
+
+        <h3>3.1 Définition</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>Une fonction $F$ est une <strong>primitive</strong> de $f$ sur un intervalle $I$ si $F$ est <strong>dérivable</strong> sur $I$ et si pour tout $x \in I$ :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Condition</span>
+            $$F'(x) = f(x)$$
+        </div>
+
+        <h3>3.2 Ensemble des primitives</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Deux primitives d'une même fonction sur un intervalle diffèrent d'une <strong>constante</strong>. Si $F$ est une primitive de $f$, alors toutes les primitives de $f$ sont de la forme :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Ensemble des primitives</span>
+            $$G(x) = F(x) + C, \quad C \in \mathbb{R}$$
+        </div>
+
+        <h3>3.3 Tableau des primitives usuelles</h3>
+        <table>
+            <tr>
+                <th>Fonction $f(x)$</th>
+                <th>Primitive $F(x)$</th>
+                <th>Intervalle</th>
+            </tr>
+            <tr>
+                <td>$x^n$ (avec $n \in \mathbb{Z}$, $n \neq -1$)</td>
+                <td>$\dfrac{x^{n+1}}{n+1}$</td>
+                <td>$\mathbb{R}$ ou $\mathbb{R}^*$</td>
+            </tr>
+            <tr>
+                <td>$\dfrac{1}{x}$</td>
+                <td>$\ln|x|$</td>
+                <td>$\mathbb{R}^*$</td>
+            </tr>
+            <tr>
+                <td>$\dfrac{1}{x^2}$</td>
+                <td>$-\dfrac{1}{x}$</td>
+                <td>$\mathbb{R}^*$</td>
+            </tr>
+            <tr>
+                <td>$\dfrac{1}{\sqrt{x}}$</td>
+                <td>$2\sqrt{x}$</td>
+                <td>$]0\, ; +\infty[$</td>
+            </tr>
+            <tr>
+                <td>$e^x$</td>
+                <td>$e^x$</td>
+                <td>$\mathbb{R}$</td>
+            </tr>
+            <tr>
+                <td>$\cos(x)$</td>
+                <td>$\sin(x)$</td>
+                <td>$\mathbb{R}$</td>
+            </tr>
+            <tr>
+                <td>$\sin(x)$</td>
+                <td>$-\cos(x)$</td>
+                <td>$\mathbb{R}$</td>
+            </tr>
+        </table>
+
+        <h3>3.4 Primitives de fonctions composées</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Soit $u$ une fonction dérivable sur un intervalle $I$.</p>
+        </div>
+        <table>
+            <tr>
+                <th>Fonction $f$</th>
+                <th>Primitive $F$</th>
+                <th>Condition</th>
+            </tr>
+            <tr>
+                <td>$u'(x) \cdot e^{u(x)}$</td>
+                <td>$e^{u(x)}$</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>$\dfrac{u'(x)}{u(x)}$</td>
+                <td>$\ln|u(x)|$</td>
+                <td>$u(x) \neq 0$</td>
+            </tr>
+            <tr>
+                <td>$u'(x) \cdot u(x)^n$</td>
+                <td>$\dfrac{u(x)^{n+1}}{n+1}$</td>
+                <td>$n \neq -1$</td>
+            </tr>
+            <tr>
+                <td>$\dfrac{u'(x)}{\sqrt{u(x)}}$</td>
+                <td>$2\sqrt{u(x)}$</td>
+                <td>$u(x) > 0$</td>
+            </tr>
+            <tr>
+                <td>$u'(x) \cdot \cos(u(x))$</td>
+                <td>$\sin(u(x))$</td>
+                <td>—</td>
+            </tr>
+            <tr>
+                <td>$u'(x) \cdot \sin(u(x))$</td>
+                <td>$-\cos(u(x))$</td>
+                <td>—</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ==================== SECTION 4 : CALCUL D'INTÉGRALES ==================== -->
+    <div class="section" id="s4">
+        <h2>4. Calcul d'intégrales</h2>
+
+        <h3>4.1 Utilisation des primitives</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p>Pour calculer $\displaystyle\int_a^b f(x)\,dx$ :</p>
+            <ol>
+                <li>Déterminer une primitive $F$ de $f$</li>
+                <li>Calculer $F(b) - F(a)$</li>
+            </ol>
+        </div>
+
+        <div class="example">
+            <span class="tag">📕 Exemple 1</span>
+            <p>Calculer $\displaystyle\int_0^1 x^2\,dx$</p>
+            <p>Une primitive de $x^2$ est $F(x) = \dfrac{x^3}{3}$.</p>
+            <p>$\displaystyle\int_0^1 x^2\,dx = \left[\frac{x^3}{3}\right]_0^1 = \frac{1^3}{3} - \frac{0^3}{3} = \frac{1}{3}$</p>
+        </div>
+
+        <div class="example">
+            <span class="tag">📕 Exemple 2</span>
+            <p>Calculer $\displaystyle\int_1^e \frac{1}{x}\,dx$</p>
+            <p>Une primitive de $\dfrac{1}{x}$ sur $]0\, ; +\infty[$ est $\ln(x)$.</p>
+            <p>$\displaystyle\int_1^e \frac{1}{x}\,dx = \Big[\ln(x)\Big]_1^e = \ln(e) - \ln(1) = 1 - 0 = 1$</p>
+        </div>
+
+        <div class="example">
+            <span class="tag">📕 Exemple 3</span>
+            <p>Calculer $\displaystyle\int_0^{\pi/2} \cos(x)\,dx$</p>
+            <p>Une primitive de $\cos(x)$ est $\sin(x)$.</p>
+            <p>$\displaystyle\int_0^{\pi/2} \cos(x)\,dx = \Big[\sin(x)\Big]_0^{\pi/2} = \sin\left(\frac{\pi}{2}\right) - \sin(0) = 1 - 0 = 1$</p>
+        </div>
+
+        <h3>4.2 Intégrale d'une fonction composée</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Calculer $\displaystyle\int_0^1 2x \cdot e^{x^2}\,dx$</p>
+            <p>On reconnaît la forme $u'(x) \cdot e^{u(x)}$ avec $u(x) = x^2$ et $u'(x) = 2x$.</p>
+            <p>Une primitive est $F(x) = e^{x^2}$.</p>
+            <p>$\displaystyle\int_0^1 2x \cdot e^{x^2}\,dx = \Big[e^{x^2}\Big]_0^1 = e^1 - e^0 = e - 1$</p>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 5 : INTÉGRATION PAR PARTIES ==================== -->
+    <div class="section" id="s5">
+        <h2>5. Intégration par parties</h2>
+
+        <h3>5.1 Formule</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème — Intégration par parties</span>
+            <p>Soient $u$ et $v$ deux fonctions <strong>dérivables</strong> sur $[a\, ; b]$ telles que $u'$ et $v'$ sont continues. Alors :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Formule</span>
+            $$\int_a^b u(x) \cdot v'(x)\,dx = \Big[u(x) \cdot v(x)\Big]_a^b - \int_a^b u'(x) \cdot v(x)\,dx$$
+        </div>
+
+        <h3>5.2 Exemple classique</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Calculer $\displaystyle\int_0^1 x \cdot e^x\,dx$</p>
+            <p>On pose : $u(x) = x$ et $v'(x) = e^x$</p>
+            <p>Donc : $u'(x) = 1$ et $v(x) = e^x$</p>
+            <p>$\displaystyle\int_0^1 x \cdot e^x\,dx = \Big[x \cdot e^x\Big]_0^1 - \int_0^1 1 \cdot e^x\,dx$</p>
+            <p>$= \big(1 \cdot e^1 - 0 \cdot e^0\big) - \Big[e^x\Big]_0^1 = e - (e - 1) = 1$</p>
+        </div>
+
+        <div class="example">
+            <span class="tag">📕 Exemple 2</span>
+            <p>Calculer $\displaystyle\int_1^e \ln(x)\,dx$</p>
+            <p>On pose : $u(x) = \ln(x)$ et $v'(x) = 1$</p>
+            <p>Donc : $u'(x) = \dfrac{1}{x}$ et $v(x) = x$</p>
+            <p>$\displaystyle\int_1^e \ln(x)\,dx = \Big[x \cdot \ln(x)\Big]_1^e - \int_1^e \frac{1}{x} \cdot x\,dx$</p>
+            <p>$= \big(e \cdot \ln(e) - 1 \cdot \ln(1)\big) - \int_1^e 1\,dx = e - \Big[x\Big]_1^e = e - (e - 1) = 1$</p>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 6 : VALEUR MOYENNE ==================== -->
+    <div class="section" id="s6">
+        <h2>6. Valeur moyenne</h2>
+
+        <h3>6.1 Définition</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>La <strong>valeur moyenne</strong> d'une fonction $f$ continue sur $[a\, ; b]$ (avec $a < b$) est :</p>
+        </div>
+        <div class="formula">
+            <span class="label">Valeur moyenne</span>
+            $$\mu = \frac{1}{b - a} \int_a^b f(x)\,dx$$
+        </div>
+
+        <h3>6.2 Interprétation géométrique</h3>
+        <div class="property">
+            <span class="tag">📗 Interprétation</span>
+            <p>La valeur moyenne $\mu$ est la hauteur du rectangle de base $[a\, ; b]$ dont l'aire est égale à l'aire sous la courbe.</p>
+        </div>
+
+        <div class="graph-box">
+            <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
+                <line x1="50" y1="240" x2="400" y2="240" stroke="#666" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="240" stroke="#666" stroke-width="1.5"/>
+                <polygon points="400,240 392,236 392,244" fill="#666"/>
+                <polygon points="50,20 46,28 54,28" fill="#666"/>
+                <text x="395" y="232" font-size="11" fill="#666" font-style="italic">x</text>
+                <text x="54" y="16" font-size="11" fill="#666" font-style="italic">y</text>
+                <text x="55" y="252" font-size="10" fill="#666">O</text>
+                <!-- Droites x = a et x = b -->
+                <line x1="100" y1="240" x2="100" y2="80" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <line x1="320" y1="240" x2="320" y2="150" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <text x="85" y="258" font-size="12" fill="#d29922" font-weight="bold">a</text>
+                <text x="315" y="258" font-size="12" fill="#d29922" font-weight="bold">b</text>
+                <!-- Courbe -->
+                <path d="M80,80 Q150,50 200,65 Q260,85 340,140" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+                <!-- Zone hachurée sous la courbe -->
+                <path d="M100,240 L100,80 Q150,50 200,65 Q260,85 320,140 L320,240 Z" fill="#58a6ff" opacity="0.2"/>
+                <!-- Rectangle de la valeur moyenne -->
+                <line x1="100" y1="135" x2="320" y2="135" stroke="#3fb950" stroke-width="2"/>
+                <rect x="100" y="135" width="220" height="105" fill="#3fb950" opacity="0.2" stroke="#3fb950" stroke-width="1.5"/>
+                <text x="170" y="125" font-size="12" fill="#3fb950" font-weight="bold">μ (valeur moyenne)</text>
+                <text x="180" y="220" font-size="11" fill="#888">Aire du rectangle = Aire sous la courbe</text>
+            </svg>
+            <div class="graph-caption">La valeur moyenne $\mu$ correspond à la hauteur du rectangle équivalent</div>
+        </div>
+
+        <h3>6.3 Exemple</h3>
+        <div class="example">
+            <span class="tag">📕 Exemple</span>
+            <p>Calculer la valeur moyenne de $f(x) = x^2$ sur $[0\, ; 2]$.</p>
+            <p>$\mu = \dfrac{1}{2 - 0} \displaystyle\int_0^2 x^2\,dx = \dfrac{1}{2} \times \left[\dfrac{x^3}{3}\right]_0^2 = \dfrac{1}{2} \times \dfrac{8}{3} = \dfrac{4}{3}$</p>
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 7 : APPLICATIONS GÉOMÉTRIQUES ==================== -->
+    <div class="section" id="s7">
+        <h2>7. Applications géométriques</h2>
+
+        <h3>7.1 Aire entre deux courbes</h3>
+        <div class="theorem">
+            <span class="tag">📙 Théorème</span>
+            <p>Si $f(x) \geq g(x)$ pour tout $x \in [a\, ; b]$, alors l'aire du domaine compris entre les courbes de $f$ et $g$ sur $[a\, ; b]$ est :</p>
+        </div>
+        <div class="formula gold">
+            <span class="label">Aire entre deux courbes</span>
+            $$\mathcal{A} = \int_a^b \big(f(x) - g(x)\big)\,dx$$
+        </div>
+
+        <div class="graph-box">
+            <svg viewBox="0 0 420 280" xmlns="http://www.w3.org/2000/svg">
+                <line x1="50" y1="240" x2="400" y2="240" stroke="#666" stroke-width="1.5"/>
+                <line x1="50" y1="20" x2="50" y2="240" stroke="#666" stroke-width="1.5"/>
+                <polygon points="400,240 392,236 392,244" fill="#666"/>
+                <polygon points="50,20 46,28 54,28" fill="#666"/>
+                <text x="395" y="232" font-size="11" fill="#666" font-style="italic">x</text>
+                <text x="54" y="16" font-size="11" fill="#666" font-style="italic">y</text>
+                <!-- Droites x = a et x = b -->
+                <line x1="110" y1="240" x2="110" y2="60" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <line x1="310" y1="240" x2="310" y2="110" stroke="#d29922" stroke-width="1.5" stroke-dasharray="5,4"/>
+                <text x="95" y="258" font-size="12" fill="#d29922" font-weight="bold">a</text>
+                <text x="305" y="258" font-size="12" fill="#d29922" font-weight="bold">b</text>
+                <!-- Courbe supérieure f -->
+                <path d="M80,50 Q160,60 220,80 Q280,110 340,160" fill="none" stroke="#58a6ff" stroke-width="2.5"/>
+                <text x="280" y="55" font-size="12" fill="#58a6ff" font-style="italic">y = f(x)</text>
+                <!-- Courbe inférieure g -->
+                <path d="M80,180 Q160,160 220,145 Q280,130 340,175" fill="none" stroke="#f85149" stroke-width="2.5"/>
+                <text x="280" y="200" font-size="12" fill="#f85149" font-style="italic">y = g(x)</text>
+                <!-- Zone entre les courbes -->
+                <path d="M110,110 Q160,115 220,120 Q280,140 310,165 L310,185 Q280,165 220,150 Q160,140 110,170 Z" fill="#3fb950" opacity="0.3"/>
+                <text x="180" y="150" font-size="11" fill="#3fb950" font-weight="bold">Aire entre les courbes</text>
+            </svg>
+            <div class="graph-caption">Aire du domaine compris entre deux courbes</div>
+        </div>
+
+        <h3>7.2 Unités d'aire</h3>
+        <div class="definition">
+            <span class="tag">📘 Définition</span>
+            <p>Dans un repère orthonormé $(O\, ; \vec{i}, \vec{j})$, l'<strong>unité d'aire</strong> (u.a.) est l'aire du rectangle de côtés $1$ unité sur $1$ unité, c'est-à-dire l'aire du parallélogramme construit sur $\vec{i}$ et $\vec{j}$.</p>
+        </div>
+        <div class="formula">
+            <span class="label">Unité d'aire</span>
+            $$\text{1 u.a.} = \|\vec{i}\| \times \|\vec{j}\| \text{ (si le repère est orthogonal)}$$
+        </div>
+    </div>
+
+    <!-- ==================== SECTION 8 : MÉTHODES ET PIÈGES ==================== -->
+    <div class="section" id="s8">
+        <h2>8. Méthodes et pièges classiques</h2>
+
+        <h3>8.1 Choisir la bonne primitive</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Attention</span>
+            <p>Pour calculer une intégrale, on peut choisir <strong>n'importe quelle primitive</strong> (la constante disparaît dans la différence $F(b) - F(a)$).</p>
+        </div>
+
+        <h3>8.2 Vérifier le signe de l'intégrale</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p>Avant de calculer une intégrale, vérifier le signe de $f$ sur $[a\, ; b]$ pour savoir si le résultat sera positif, négatif ou s'il faudra calculer une somme algébrique d'aires.</p>
+        </div>
+
+        <h3>8.3 Intégration par parties : choisir $u$ et $v'$</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <p>On choisit généralement :</p>
+            <ul>
+                <li>$u(x)$ = fonction qui se simplifie en dérivant (polynôme, logarithme)</li>
+                <li>$v'(x)$ = fonction facile à intégrer (exponentielle, trigonométrique)</li>
+            </ul>
+        </div>
+
+        <h3>8.4 Piège : primitive de $\frac{1}{x}$</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Piège</span>
+            <p>La primitive de $\dfrac{1}{x}$ est $\ln|x|$ sur $\mathbb{R}^*$, mais $\ln(x)$ sur $]0\, ; +\infty[$. Attention à l'intervalle !</p>
+        </div>
+
+        <h3>8.5 Piège : intégrale et primitive</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Piège</span>
+            <p>L'intégrale $\displaystyle\int_a^b f(x)\,dx$ est un <strong>nombre réel</strong>, tandis qu'une primitive $F(x)$ est une <strong>fonction</strong>.</p>
+        </div>
+
+        <h3>8.6 Piège : relation de Chasles</h3>
+        <div class="warning">
+            <span class="tag">⚠️ Piège</span>
+            <p>La relation de Chasles $\displaystyle\int_a^b f = \int_a^c f + \int_c^b f$ est valable quel que soit l'ordre de $a$, $b$ et $c$ (pas nécessairement $a < c < b$), à condition que $f$ soit continue sur le plus grand intervalle considéré.</p>
+        </div>
+
+        <h3>8.7 Calculer une aire</h3>
+        <div class="method">
+            <span class="tag">🔧 Méthode</span>
+            <ol>
+                <li>Étudier le signe de $f$ sur $[a\, ; b]$</li>
+                <li>Si $f \geq 0$ : $\mathcal{A} = \displaystyle\int_a^b f(x)\,dx$</li>
+                <li>Si $f \leq 0$ : $\mathcal{A} = -\displaystyle\int_a^b f(x)\,dx$</li>
+                <li>Si $f$ change de signe : découper l'intervalle et additionner les aires</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ==================== PIED DE PAGE ==================== -->
+    <div style="text-align: center; padding: 30px; color: var(--text-secondary); font-size: 0.9rem;">
+        <p>Cours complet — Calcul Intégral — Terminale Spécialité Mathématiques</p>
+        <p style="margin-top: 5px;">📐 Programme officiel de l'Éducation nationale</p>
+    </div>
+
+</div>
+
+</body>
+</html>
